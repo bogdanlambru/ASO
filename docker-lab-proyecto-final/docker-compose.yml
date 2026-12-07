@@ -1,0 +1,32 @@
+services:
+  control:
+    build: .
+    container_name: control
+    hostname: control
+    command: >
+      bash -c "apt-get update && apt-get install -y --no-install-recommends ansible ansible-lint sshpass &&
+      cp /root/.ssh/id_ed25519 /tmp/control_key && chmod 600 /tmp/control_key &&
+      sleep infinity"
+    volumes:
+      - ./ansible/proyecto:/proyecto
+      - ./.vault_pass:/vault_pass:ro
+    networks:
+      - red_boxeo
+
+  nodo1:
+    build: .
+    container_name: nodo1
+    hostname: nodo1
+    networks:
+      - red_boxeo
+
+  nodo2:
+    build: .
+    container_name: nodo2
+    hostname: nodo2
+    networks:
+      - red_boxeo
+
+networks:
+  red_boxeo:
+    driver: bridge
