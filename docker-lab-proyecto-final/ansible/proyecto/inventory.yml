@@ -1,0 +1,14 @@
+---
+all:
+  vars:
+    ansible_user: root
+    ansible_ssh_private_key_file: /tmp/control_key
+  children:
+    web:
+      hosts:
+        nodo1:
+          ansible_host: nodo1
+    ring:
+      hosts:
+        nodo2:
+          ansible_host: nodo2

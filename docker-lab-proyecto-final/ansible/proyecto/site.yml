@@ -1,0 +1,68 @@
+---
+- name: Configurar servidor web del club de boxeo
+  hosts: web
+  become: true
+  tasks:
+    - name: Instalar servidor web Nginx
+      ansible.builtin.apt:
+        name: "{{ paquete_web }}"
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Desplegar pagina principal desde plantilla Jinja2
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Reiniciar nginx
+
+    - name: Asegurar que Nginx esta iniciado
+      ansible.builtin.service:
+        name: "{{ paquete_web }}"
+        state: started
+
+  handlers:
+    - name: Reiniciar nginx
+      ansible.builtin.service:
+        name: "{{ paquete_web }}"
+        state: restarted
+
+- name: Configurar servidor de gestion del ring
+  hosts: ring
+  become: true
+  tasks:
+    - name: Crear usuarios de los entrenadores del club
+      ansible.builtin.user:
+        name: "{{ item }}"
+        password: "{{ clave_entrenadores_hash }}"
+        shell: /bin/bash
+        create_home: true
+        state: present
+      loop: "{{ entrenadores }}"
+
+    - name: Crear directorio principal del club de boxeo
+      ansible.builtin.file:
+        path: "{{ directorio_ring }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Comprobar si existe el fichero de estado del ring
+      ansible.builtin.stat:
+        path: "{{ archivo_estado }}"
+      register: estado_ring
+
+    - name: Crear fichero de estado inicial si no existe
+      ansible.builtin.copy:
+        content: "Infraestructura del {{ rol_nodo }} inicializada correctamente.\n"
+        dest: "{{ archivo_estado }}"
+        owner: root
+        group: root
+        mode: "0644"
+      when:
+        - not estado_ring.stat.exists
+        - activar_aviso_ring

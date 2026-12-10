@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ nombre_club }}</title>
+</head>
+<body>
+    <h1>{{ nombre_club }}</h1>
+    <p>{{ mensaje_bienvenida }}</p>
+    <ul>
+        <li><strong>Horario:</strong> {{ horario_club }}</li>
+        <li><strong>Rol del servidor:</strong> {{ rol_nodo }}</li>
+        <li><strong>Hostname:</strong> {{ ansible_facts['hostname'] }}</li>
+        <li><strong>IP del contenedor:</strong> {{ ansible_facts['default_ipv4']['address'] }}</li>
+        <li><strong>Sistema operativo:</strong> {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}</li>
+    </ul>
+</body>
+</html>
