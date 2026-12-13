@@ -6,6 +6,7 @@ services:
     command: >
       bash -c "apt-get update && apt-get install -y --no-install-recommends ansible ansible-lint sshpass &&
       cp /root/.ssh/id_ed25519 /tmp/control_key && chmod 600 /tmp/control_key &&
+      rm -rf /opt/proyecto && cp -r /proyecto /opt/proyecto && chmod -R 755 /opt/proyecto &&
       sleep infinity"
     volumes:
       - ./ansible/proyecto:/proyecto
