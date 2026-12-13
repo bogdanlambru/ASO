@@ -1,2 +1,10 @@
-HASH=$(python3 -c 'import crypt; print(crypt.crypt("ringpass123", crypt.mksalt(crypt.METHOD_SHA512)))')
-ansible-vault encrypt_string "$HASH" --name 'clave_entrenadores_hash'
+---
+directorio_ring: "/opt/club_boxeo"
+archivo_estado: "/opt/club_boxeo/listo.txt"
+entrenadores:
+  - coach1
+  - coach2
+
+clave_entrenadores_hash: !vault |
+          $ANSIBLE_VAULT;1.1;AES256
+          PEGA_AQUI_EL_VALOR_CIFRADO_DE_ANSIBLE_VAULT
