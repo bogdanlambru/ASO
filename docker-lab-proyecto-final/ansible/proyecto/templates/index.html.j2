@@ -11,7 +11,7 @@
         <li><strong>Horario:</strong> {{ horario_club }}</li>
         <li><strong>Rol del servidor:</strong> {{ rol_nodo }}</li>
         <li><strong>Hostname:</strong> {{ ansible_facts['hostname'] }}</li>
-        <li><strong>IP del contenedor:</strong> {{ ansible_facts['default_ipv4']['address'] }}</li>
+        <li><strong>IP del contenedor:</strong> {{ ansible_facts['all_ipv4_addresses'][0] | default('Sin IPv4') }}</li>
         <li><strong>Sistema operativo:</strong> {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}</li>
     </ul>
 </body>
